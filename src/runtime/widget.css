@@ -1,0 +1,50 @@
+:host { all:initial; display:block; min-width:0; color-scheme:light; }
+*,*::before,*::after { box-sizing:border-box; }
+.ice-rink [hidden] { display:none!important; }
+.ice-rink {
+  container: rink / inline-size;
+  background:#f6fbff; color:#173451; border:1px solid #aac3d4; border-radius:14px;
+  overflow:hidden; font:400 .93rem/1.36 system-ui,sans-serif;
+}
+.rink-header {
+  display:flex; justify-content:space-between; align-items:center; gap:9px 13px;
+  background:#e9f4fc; border-bottom:1px solid #a9c5d8; padding:10px 13px;
+}
+.rink-title { min-width:0; }
+.rink-title h2 { margin:0; font:790 clamp(1.12rem,4cqi,1.56rem)/1.07 system-ui,sans-serif; letter-spacing:-.03em; overflow-wrap:anywhere; }
+.rink-title p { margin:4px 0 0; color:#436581; font-size:.8rem; }
+.scoreboard { display:flex; gap:5px; margin:0; }
+.scoreboard div {
+  display:grid; align-content:center; min-width:clamp(41px,9.6cqi,79px); padding:4px 6px; border:1px solid #adc8dc;
+  border-radius:6px; background:#f5fbff; white-space:nowrap; text-align:center;
+}
+.scoreboard dt { color:#405f77; font-size:.68rem; }
+.scoreboard dd { margin:1px 0 0; font:780 clamp(.75rem,2cqi,.92rem)/1.2 system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+.skating-surface { display:block; width:100%; aspect-ratio:5 / 3; background:#213d55; cursor:crosshair; touch-action:none; }
+.skating-surface:focus-visible { outline:2px solid #ffce76; outline-offset:-3px; }
+.rink-toolbar,.transport { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+.rink-toolbar { justify-content:space-between; padding:8px 11px 6px; border-top:1px solid #abc3d4; }
+.ice-rink button {
+  appearance:none; cursor:pointer; padding:5px 9px; min-height:34px;
+  border:1px solid #a8c3d6; border-radius:6px; background:#edf7ff; color:#234a6b; font:660 .82rem/1.13 system-ui,sans-serif;
+}
+.ice-rink button:hover:not(:disabled) { background:#dceffc; border-color:#678da9; }
+.ice-rink button:focus-visible { outline:2px solid #286290; outline-offset:2px; }
+.ice-rink button:disabled { opacity:.49; cursor:default; }
+.ice-rink button[aria-pressed="true"]:not(:disabled) { background:#24577f; border-color:#24577f; color:#f9fbff; }
+.rink-help { color:#3e607b; font-size:.8rem; margin:0; padding:0 11px 9px; }
+.finish-note {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px 12px;
+  border-top:1px solid #b5c9d5; background:#fff0d5; color:#3b4e61; padding:9px 11px;
+}
+.finish-note h3,.finish-note p { margin:0; overflow-wrap:anywhere; }
+.finish-note h3 { font:770 1rem/1.15 system-ui,sans-serif; }
+.finish-note p { margin-top:3px; font-size:.82rem; }
+.finish-note strong { font-size:.89rem; white-space:nowrap; }
+@container rink (max-width:380px) {
+  .rink-header { padding-inline:8px; gap:4px; }
+  .rink-title p { font-size:.69rem; }
+  .scoreboard div { padding-inline:4px; }
+  .rink-toolbar { padding-inline:7px; }
+  .ice-rink button { padding-inline:6px; }
+}

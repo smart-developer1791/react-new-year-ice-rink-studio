@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./rink-icon.png" type="image/png">
+  <title>Ice Rink · HTML demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #233750; background: #eaf3fa; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 860px; margin: auto; padding: 21px 14px 40px; }
+    h1 { font-size: 1.4rem; margin: 0 0 7px; }
+    details { margin: 12px 0; }
+    summary { cursor: pointer; }
+    #narrow:checked ~ #rink-demo { max-width: 320px; margin-inline: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>New Year Ice Rink on a sample site</h1>
+    <input id="narrow" type="checkbox">
+    <label for="narrow">Narrow container</label>
+    <details>
+      <summary>Open a section on the host page</summary>
+      <p>This text belongs to the host page.</p>
+    </details>
+    <div id="rink-demo"></div>
+    <p id="receipt" role="status">The host is waiting for a completed run.</p>
+  </main>
+  <script>
+    document.addEventListener('new-year-ice-rink:finish', event => {
+      document.getElementById('receipt').textContent = 'Finished “' + event.detail.title + '” in ' + event.detail.seconds.toFixed(2) + ' s.'
+    })
+  </script>
+  <script defer src="./new-year-ice-rink.js" data-target="#rink-demo"></script>
+</body>
+</html>
